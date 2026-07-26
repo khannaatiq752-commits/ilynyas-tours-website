@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ILYNYAS TOURS AND TRAVELS™</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,Helvetica,sans-serif;
+}
+
+body{
+background:#f5f8fc;
+color:#222;
+}
+
+header{
+background:#052c65;
+padding:15px 8%;
+display:flex;
+justify-content:space-between;
+align-items:center;
+position:sticky;
+top:0;
+z-index:1000;
+}
+
+.logo{
+display:flex;
+align-items:center;
+color:#fff;
+font-size:26px;
+font-weight:bold;
+}
+
+.logo img{
+width:70px;
+margin-right:15px;
+}
+
+nav a{
+color:#fff;
+text-decoration:none;
+margin-left:25px;
+font-weight:bold;
+}
+
+.hero{
+height:90vh;
+background:linear-gradient(rgba(0,40,90,.65),rgba(0,40,90,.65)),
+url("https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=1600&q=80");
+background-size:cover;
+background-position:center;
+display:flex;
+align-items:center;
+justify-content:center;
+text-align:center;
+color:white;
+padding:20px;
+}
+
+.hero h1{
+font-size:60px;
+}
+
+.hero p{
+font-size:22px;
+margin:20px 0;
+}
+
+.btn{
+display:inline-block;
+padding:15px 35px;
+background:#d4a017;
+color:white;
+text-decoration:none;
+border-radius:40px;
+font-size:18px;
+}
+
+section{
+padding:70px 10%;
+}
+
+h2{
+text-align:center;
+color:#052c65;
+margin-bottom:40px;
+font-size:36px;
+}
+
+.cards{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:25px;
+}
+
+.card{
+background:white;
+padding:25px;
+border-radius:12px;
+box-shadow:0 8px 20px rgba(0,0,0,.1);
+text-align:center;
+}
+
+.card h3{
+color:#052c65;
+margin-bottom:15px;
+}
+
+.package{
+background:#052c65;
+color:white;
+text-align:center;
+padding:60px 20px;
+}
+
+.package h2{
+color:white;
+}
+
+.price{
+font-size:45px;
+color:#ffd700;
+margin:20px 0;
+}
+
+.contact{
+background:white;
+}
+
+form{
+max-width:700px;
+margin:auto;
+}
+
+input,textarea{
+width:100%;
+padding:15px;
+margin:12px 0;
+border:1px solid #ddd;
+border-radius:8px;
+}
+
+button{
+background:#052c65;
+color:white;
+padding:15px 40px;
+border:none;
+border-radius:40px;
+font-size:18px;
+cursor:pointer;
+}
+
+footer{
+background:#052c65;
+color:white;
+text-align:center;
+padding:30px;
+margin-top:40px;
+}
+
+.whatsapp{
+position:fixed;
+bottom:20px;
+right:20px;
+background:#25D366;
+color:white;
+padding:16px 20px;
+border-radius:50px;
+text-decoration:none;
+font-weight:bold;
+font-size:18px;
+}
+
+#form-status{
+max-width:700px;
+margin:15px auto 0;
+padding:12px;
+border-radius:8px;
+text-align:center;
+font-weight:bold;
+display:none;
+}
+
+#form-status.success{
+display:block;
+background:#e6f7ec;
+color:#0f5132;
+border:1px solid #badbcc;
+}
+
+#form-status.error{
+display:block;
+background:#fdecea;
+color:#842029;
+border:1px solid #f5c2c7;
+}
+
+button:disabled{
+opacity:0.6;
+cursor:not-allowed;
+}
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+<div class="logo">
+<img src="logo.png">
+ILYNYAS TOURS AND TRAVELS™
+</div>
+
+<nav>
+<a href="#">Home</a>
+<a href="#">About</a>
+<a href="#">Packages</a>
+<a href="#">Gallery</a>
+<a href="#">Contact</a>
+</nav>
+
+</header>
+
+<section class="hero">
+
+<div>
+
+<h1>ILYNYAS TOURS AND TRAVELS™</h1>
+
+<p>Your Trusted Partner for Iraq Ziyarat, Umrah & International Tours</p>
+
+<a href="#contact" class="btn">Book Now</a>
+
+</div>
+
+</section>
+
+<section>
+
+<h2>Our Services</h2>
+
+<div class="cards">
+
+<div class="card">
+<h3>🇮🇶 Iraq Ziyarat</h3>
+<p>Complete pilgrimage packages with visa, hotel and transport.</p>
+</div>
+
+<div class="card">
+<h3>🕋 Umrah</h3>
+<p>Affordable Umrah packages with premium accommodation.</p>
+</div>
+
+<div class="card">
+<h3>✈ Flight Booking</h3>
+<p>Domestic and international flight reservations.</p>
+</div>
+
+<div class="card">
+<h3>🛂 Visa Assistance</h3>
+<p>Professional visa guidance and documentation.</p>
+</div>
+
+</div>
+
+</section>
+
+<section class="package">
+
+<h2>Iraq Ziyarat Package</h2>
+
+<div class="price">₹60,000</div>
+
+<p>Visa • Flight • Hotel • Transport • Guided Ziyarat</p>
+
+</section>
+
+<section>
+
+<h2>Documents Required</h2>
+
+<div class="cards">
+
+<div class="card">Passport</div>
+<div class="card">Aadhaar Card</div>
+<div class="card">PAN Card</div>
+<div class="card">Passport Size Photo</div>
+
+</div>
+
+</section>
+
+<section class="contact" id="contact">
+
+<h2>Contact Us</h2>
+
+<form id="inquiry-form">
+
+<input type="text" id="name" placeholder="Your Name" required>
+
+<input type="tel" id="phone" placeholder="Phone Number" required>
+
+<input type="text" id="destination" placeholder="Destination">
+
+<textarea rows="5" id="message" placeholder="Message"></textarea>
+
+<button type="submit" id="submit-btn">Submit Inquiry</button>
+
+<div id="form-status"></div>
+
+</form>
+
+<script>
+const form = document.getElementById('inquiry-form');
+const statusBox = document.getElementById('form-status');
+const submitBtn = document.getElementById('submit-btn');
+
+form.addEventListener('submit', async (e) => {
+  e.preventDefault();
+
+  const data = {
+    name: document.getElementById('name').value.trim(),
+    phone: document.getElementById('phone').value.trim(),
+    destination: document.getElementById('destination').value.trim(),
+    message: document.getElementById('message').value.trim(),
+  };
+
+  submitBtn.disabled = true;
+  submitBtn.textContent = 'Submitting...';
+  statusBox.className = '';
+  statusBox.style.display = 'none';
+
+  try {
+    const res = await fetch('/api/inquiry', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(data),
+    });
+
+    const result = await res.json();
+
+    if (res.ok) {
+      statusBox.textContent = '✅ Thank you! Your inquiry has been submitted. We will contact you soon.';
+      statusBox.className = 'success';
+      form.reset();
+    } else {
+      statusBox.textContent = '❌ ' + (result.error || 'Something went wrong. Please try again.');
+      statusBox.className = 'error';
+    }
+  } catch (err) {
+    statusBox.textContent = '❌ Could not connect to server. Please try again later.';
+    statusBox.className = 'error';
+  }
+
+  submitBtn.disabled = false;
+  submitBtn.textContent = 'Submit Inquiry';
+});
+</script>
+
+<br><br>
+
+<center>
+
+<h3>📞 +91 8097911701 / +91 7400371550</h3>
+
+<br>
+
+<h3>📧 ilynayastoursandtravles@gmail.com</h3>
+
+<br>
+
+<h3>📍 Mumbai, Maharashtra</h3>
+
+</center>
+
+</section>
+
+<footer>
+
+<h3>ILYNYAS TOURS AND TRAVELS™</h3>
+
+<p>© 2026 All Rights Reserved.</p>
+
+</footer>
+
+<a class="whatsapp" href="https://wa.me/918097911701" target="_blank">
+WhatsApp
+</a>
+
+</body>
+</html>

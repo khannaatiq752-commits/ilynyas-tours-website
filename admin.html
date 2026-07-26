@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin - ILYNYAS Inquiries</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,Helvetica,sans-serif;}
+body{background:#f5f8fc;color:#222;padding:30px;}
+h1{color:#052c65;margin-bottom:20px;}
+.controls{display:flex;gap:10px;margin-bottom:20px;flex-wrap:wrap;}
+input{padding:10px;border:1px solid #ccc;border-radius:6px;flex:1;min-width:200px;}
+button{padding:10px 20px;background:#052c65;color:white;border:none;border-radius:6px;cursor:pointer;font-weight:bold;}
+button:hover{opacity:0.9;}
+table{width:100%;border-collapse:collapse;background:white;border-radius:8px;overflow:hidden;box-shadow:0 4px 12px rgba(0,0,0,.08);}
+th,td{padding:12px 15px;text-align:left;border-bottom:1px solid #eee;}
+th{background:#052c65;color:white;}
+tr:hover{background:#f0f4fa;}
+#msg{margin-bottom:15px;font-weight:bold;}
+.empty{padding:20px;text-align:center;color:#777;}
+</style>
+</head>
+<body>
+
+<h1>📋 ILYNYAS Inquiries Dashboard</h1>
+
+<div class="controls">
+<input type="password" id="key" placeholder="Enter Admin Key">
+<button onclick="loadData()">Load Inquiries</button>
+<button onclick="downloadCSV()">Download as CSV</button>
+</div>
+
+<div id="msg"></div>
+
+<table id="table" style="display:none">
+<thead>
+<tr><th>Name</th><th>Phone</th><th>Destination</th><th>Message</th><th>Date</th></tr>
+</thead>
+<tbody id="tbody"></tbody>
+</table>
+
+<script>
+let currentData = [];
+
+async function loadData(){
+  const key = document.getElementById('key').value.trim();
+  const msg = document.getElementById('msg');
+  const table = document.getElementById('table');
+  const tbody = document.getElementById('tbody');
+
+  if(!key){
+    msg.textContent = '⚠️ Please enter the admin key.';
+    return;
+  }
+
+  msg.textContent = 'Loading...';
+
+  try{
+    const res = await fetch('/api/inquiries?key=' + encodeURIComponent(key));
+    const data = await res.json();
+
+    if(!res.ok){
+      msg.textContent = '❌ ' + (data.error || 'Failed to load. Check your key.');
+      table.style.display = 'none';
+      return;
+    }
+
+    currentData = data;
+    msg.textContent = data.length ? `✅ Loaded ${data.length} inquiries.` : '';
+
+    if(!data.length){
+      tbody.innerHTML = '<tr><td colspan="5" class="empty">No inquiries yet.</td></tr>';
+    } else {
+      tbody.innerHTML = data.map(item => `
+        <tr>
+          <td>${escapeHtml(item.name || '')}</td>
+          <td>${escapeHtml(item.phone || '')}</td>
+          <td>${escapeHtml(item.destination || '')}</td>
+          <td>${escapeHtml(item.message || '')}</td>
+          <td>${new Date(item.createdAt).toLocaleString()}</td>
+        </tr>
+      `).join('');
+    }
+    table.style.display = 'table';
+  } catch(err){
+    msg.textContent = '❌ Could not connect to server.';
+  }
+}
+
+function escapeHtml(str){
+  const div = document.createElement('div');
+  div.textContent = str;
+  return div.innerHTML;
+}
+
+function downloadCSV(){
+  if(!currentData.length){
+    alert('Load data first before downloading.');
+    return;
+  }
+  const headers = ['Name','Phone','Destination','Message','Date'];
+  const rows = currentData.map(item => [
+    item.name, item.phone, item.destination, item.message,
+    new Date(item.createdAt).toLocaleString()
+  ]);
+  let csv = headers.join(',') + '\n';
+  csv += rows.map(r => r.map(v => `"${(v||'').toString().replace(/"/g,'""')}"`).join(',')).join('\n');
+
+  const blob = new Blob([csv], {type: 'text/csv'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'ilynyas-inquiries.csv';
+  a.click();
+}
+</script>
+
+</body>
+</html>
